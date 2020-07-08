@@ -192,12 +192,14 @@ nav{
     grid-column: 2/3;
     display: flex;
     justify-content: center;
+    padding-right: 10%;
 }
 
 .worked-2{
     grid-column: 3/4;
     display: flex;
     justify-content: center;
+    padding-right: 10%;
 }
 
 .worked-body-title{
@@ -543,7 +545,7 @@ footer{
         height: 300px;
     }
     .worked{
-        height: 110vh;
+        height: 1200px;
     }
     .intro-1{
         font-size: 16px;

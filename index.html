@@ -54,7 +54,7 @@ nav ul a:hover{color:var(--ink);background:var(--soft)}
 <style>
 .hero{padding-block:clamp(56px,10vw,120px) clamp(40px,6vw,72px)}
 .hero h1{font-size:clamp(40px,7vw,80px);line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:0 0 24px;text-wrap:balance}
-.hero h1 b{font-weight:600;color:var(--mute)}
+.hero h1 b{display:block;font-weight:600;color:var(--mute)}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin:0 0 36px;color:var(--mute)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--line);transition:border-color .2s}
@@ -66,7 +66,7 @@ nav ul a:hover{color:var(--ink);background:var(--soft)}
 .facts dd{margin:2px 0 0;font-weight:500}
 </style>
 <header class="hero wrap" id="top">
-  <h1>Hi, I'm Najwan. <b> Senior Systems Engineer.</b></h1>
+  <h1>Hi, I'm Najwan.<b>Senior Systems Engineer</b></h1>
   <p>I build and maintain core banking systems using Java, Spring, Oracle and Jmix. I also take part-time freelance jobs, and I build games and tools in my free time.</p>
   <div class="cta">
     <a class="btn dark" href="#projects">See my projects →</a>
@@ -315,10 +315,10 @@ document.getElementById("groups").innerHTML=G.map((g,gi)=>`<div class="group" id
  ${gal(p,gi,pi)}
 </li>`).join("")}</ul></div>`).join("");
 
-const idx=s=>{const k=[...s.children];let best=0,d=1e9;k.forEach((c,i)=>{const v=Math.abs(c.offsetLeft-s.offsetLeft-s.scrollLeft);if(v<d){d=v;best=i}});return best};
+const idx=s=>{const k=[...s.children];let best=0,d=1e9;k.forEach((c,i)=>{const v=Math.abs(c.offsetLeft-s.scrollLeft);if(v<d){d=v;best=i}});return best};
 document.querySelectorAll(".gnav").forEach(nv=>{
  const s=document.getElementById(nv.dataset.s),lab=nv.querySelector("span"),n=s.children.length;
- const go=d=>{const i=Math.max(0,Math.min(n-1,idx(s)+d));s.scrollTo({left:s.children[i].offsetLeft-s.offsetLeft,behavior:"smooth"})};
+ const go=d=>{const i=Math.max(0,Math.min(n-1,idx(s)+d));s.scrollTo({left:s.children[i].offsetLeft,behavior:"smooth"})};
  nv.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.d)});
  s.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});
  s.addEventListener("scroll",()=>{lab.textContent=`${idx(s)+1} / ${n}`},{passive:true});

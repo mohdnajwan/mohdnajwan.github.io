@@ -1,224 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Najwan - Software Engineer</title>
-    <link  rel="stylesheet"  type="text/css"  href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najwan — Senior Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  plain and direct, an engineer's own page
+   IDEA   a tidy project index: ruled rows, nothing extra
+   PICTURE the project lists themselves, with image galleries for the games
+   COLOUR white / near-black ink / one red for what is active; night is ink ground
+   TYPE   Geist throughout, weight contrast does the work
+   LAYOUT name across the top, three project groups below; phone stacks in one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f10);--ink:light-dark(#111213,#ecedee);--mute:light-dark(#62666c,#9a9ea4);--line:light-dark(#e6e7e9,#24262a);--soft:light-dark(#f5f5f6,#17191b);--acc:light-dark(#d62839,#ff5a67)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 8px}
+.lede{color:var(--mute);margin:0 0 36px;max-width:60ch}
+section{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="nav-bar">
-        <div class="logo-container">
-            <button class="logo">
-                Najwan
-            </button>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.mark{font-weight:600;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.mark i{width:9px;height:9px;border-radius:50%;background:var(--acc);display:inline-block}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--mute);border-radius:8px}
+nav ul a:hover{color:var(--ink);background:var(--soft)}
+@media(max-width:420px){nav ul a{padding:0 8px}.mark span{display:none}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top"><i></i>Najwan<span>&nbsp;· Senior Systems Engineer</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{padding-block:clamp(56px,10vw,120px) clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(40px,7vw,80px);line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:0 0 24px;text-wrap:balance}
+.hero h1 b{font-weight:600;color:var(--mute)}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin:0 0 36px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--line);transition:border-color .2s}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:clamp(48px,7vw,88px) 0 0;border-top:1px solid var(--line)}
+.facts div{padding:18px 20px 0 0}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:2px 0 0;font-weight:500}
+</style>
+<header class="hero wrap" id="top">
+  <h1>Hi, I'm Najwan. <b> Senior Systems Engineer.</b></h1>
+  <p>I build and maintain core banking systems using Java, Spring, Oracle and Jmix. I also take part-time freelance jobs, and I build games and tools in my free time.</p>
+  <div class="cta">
+    <a class="btn dark" href="#projects">See my projects →</a>
+    <a class="btn" href="#contact">Contact me</a>
+  </div>
+  <dl class="facts">
+    <div><dt>Location</dt><dd>Petaling Jaya · open to relocate to Penang</dd></div>
+    <div><dt>Job</dt><dd>Senior Systems Engineer, Infopro</dd></div>
+    <div><dt>Experience</dt><dd>6+ years</dd></div>
+    <div><dt>Main stack</dt><dd>Java · Spring · Oracle · Jmix</dd></div>
+  </dl>
+</header>
+
+<style>
+.about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+.about-grid p{margin:0 0 16px;max-width:62ch}
+.tl{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 22px}
+.tl li::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--mute)}
+.tl li.now::before{background:var(--acc);border-color:var(--acc)}
+.tl h3{margin:0;font-size:17px;font-weight:600}
+.tl span{font-size:14px;color:var(--mute)}
+.tl p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.sub{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 16px}
+.tl+.sub{margin-top:12px}
+.skills{margin-top:36px}
+.skills h3{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.chips li{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr}}
+</style>
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <p class="lede">What I do at work, and what I do outside it.</p>
+    <div class="about-grid">
+      <div>
+        <p>I'm a senior systems engineer at Infopro Sdn Bhd, where I've worked since September 2020. I build and maintain a core banking system that handles loans, accounting and payments, mostly with Java, Spring, Oracle SQL/PL/SQL and the CUBA/Jmix platform.</p>
+        <p>I led a team of three junior engineers building the REST APIs that connect the core banking system to outside channels. I now work on the internal framework, document processing and production support, and I use AI tools like Claude Code to speed up code analysis and documentation.</p>
+        <p>I also work part-time as a freelance developer, building Laravel systems for government projects. In my free time I make games in Unity and build tools for things I'm interested in, like sim racing and DevOps.</p>
+        <p>Next, I want to learn more about embedded programming and working closer to hardware.</p>
+        <div class="skills">
+          <h3>Languages</h3>
+          <ul class="chips"><li>Java</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li>PL/SQL</li><li>Python</li><li>C#</li></ul>
+          <h3>Backend and database</h3>
+          <ul class="chips"><li>Spring</li><li>REST APIs</li><li>CUBA Platform</li><li>Jmix</li><li>Hibernate</li><li>Laravel</li><li>Laravel Livewire</li><li>FastAPI</li><li>Oracle</li><li>MySQL</li><li>PostgreSQL</li></ul>
+          <h3>Frontend</h3>
+          <ul class="chips"><li>React</li><li>Angular</li><li>HTML5</li><li>CSS3</li><li>Tailwind</li></ul>
+          <h3>DevOps and tools</h3>
+          <ul class="chips"><li>Jenkins</li><li>Docker</li><li>Git</li><li>SVN</li><li>GitHub Actions</li><li>Claude Code</li><li>Antigravity</li></ul>
+          <h3>Mobile, games and 3D</h3>
+          <ul class="chips"><li>Flutter</li><li>Android</li><li>Unity</li><li>Unreal Engine (C++)</li><li>Blender</li></ul>
         </div>
-        <nav>
-            <ul class="nav-links">
-                <li><a class="nav-link" href="#about">About</a></li>
-                <li><a class="nav-link" href="#experience">Experience</a></li>
-                <li><a class="nav-link" href="#projects">Projects</a></li>
-                <li><a class="nav-link" href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <!-- Intro -->
-    <section class="welcome-section" id="welcome">
-        <div class="intro">
-            <div class="intro-1">
-                Hello, I'm
-            </div>
-            <div class="intro-2">
-                MOHAMAD NAJWAN MD NOOR
-            </div>
-            <div class="intro-3">
-                Web and Mobile Developer
-            </div>
-        </div>
-    </section>
-    <!-- About Me -->
-    <section class="about-me" id="about">
-        <div class="about-header">
-            About  Me
-        </div>
-        <div class="text-left">
-            <div class="about-bodies">
-                <div>
-                    <div class="about-body">
-                        Hi, my name is Mohamad Najwan Md Noor. Final year student of Information System Engineering at <a href="https://www.uitm.edu.my/index.php/en/">University Teknologi MARA</a>, Shah Alam. 
-                        <br>
-                        <br>
-                        I love exploring the internets where I can learn something new everyday. I'm a self learner and fast learner, I learns many things on the internet and I have an interests in building software, web, app or any related things.
-                        <br>
-                        <br>
-                        I'm currently undergoing internship at <a href="http://www.heitech.com.my/">Heitech Padu Berhad</a> as a Software Tester and now looking for a job placement after end of internship.
-                    </div>
-                    <div class="about-skills">
-                        <div class="skill-row">
-                            <img class="about-icon" src="./assets/react-icon.png" />
-                            <img class="about-icon" src="./assets/nodejs-icon.svg" />
-                            <img class="about-icon" src="./assets/python-icon.png" />
-                            <img class="about-icon" src="./assets/java-icon.png" />
-                        </div>
-                        <div class="skill-row">
-                            <img class="about-icon" src="./assets/html-icon.png" />
-                            <img class="about-icon" src="./assets/css-icon.png" />
-                            <img class="about-icon" src="./assets/js-icon.png" />
-                            <img class="about-icon" src="./assets/github-icon.svg" />
-                        </div>
-                        <div class="skill-row">
-                            <img class="about-icon-long" src="./assets/Expressjs-icon.png" />
-                            <img class="about-icon-long" src="./assets/firebase-logo-name.png" />
-                        </div>
-                    </div>
-                </div>
-                <div class="image-right">
-                <div>
-                    <img class="about-image" src="./assets/Profile/najwan1.jpg" />
-                </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Experience -->
-    <section class="worked" id="experience">
-        <div class="worked-header">
-            Where  I've Worked
-        </div>
-        <div class="worked-body">
-            <div class="worked-1">
-                <div class="worked-width">
-                    <div class="worked-body-title"><a href="http://www.heitech.com.my/">Heitech Padu Berhad</a></div>
-                    <div class="worked-body-pos">Intern Software Tester</div>
-                    <div class="worked-body-dur">Feb 2020 - July 2020</div>
-                    <div class="job-desc">Job Description</div>
-                    <ul class="job-desc-lists">
-                        <li class="job-desc-list">Responsible for executing functional testing</li>
-                        <li class="job-desc-list">Assists Senior Tester in developing and reviewing test cases</li>
-                        <li class="job-desc-list">Write bug reports and provide feedback to the development teams</li>
-                        <li class="job-desc-list">Work toward deadlines for UAT and Staging Deployment</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="worked-2">
-                <div class="worked-width">
-                    <div class="worked-body-title"><a href="http://ppdlangkawi.moe.gov.my/">PPD Langkawi</a></div>
-                    <div class="worked-body-pos">Intern IT</div>
-                    <div class="worked-body-dur">April 2020 - June 2020</div>
-                    <div class="job-desc">Job Description</div>
-                    <ul class="job-desc-lists">
-                        <li class="job-desc-list">Provide computer and technology support for a company while assists staff in IT</li>
-                        <li class="job-desc-list">Attends every meeting and appointment for an event that require IT support.</li>
-                        <li class="job-desc-list">Configuring hardware and software, setting up peripherals for an event</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Projects -->
-    <section class="projects" id="projects">
-        <div class="projects-header">Personal Projects</div>
-        <div class="projects-list">
-            <div class="projects-title"><a href="https://github.com/mohdnajwan/Apex-Legends-Tracker">Apex Tracker <img class="github-icon" src="./assets/github-icon.svg" /></a></div>
-            <div class="projects-body">
-                <div class="projects-left">
-                    <div class="projects-desc">
-                        Apex Legends Tracker Apps that are built with ReactJs and React Native which track your kills, games played, legends and any in game stats and progress. Includes all platfrom, Origin, PSN and Xbox. All the information are retrieve by using API that are provided by Tracker Network.
-                    </div>
-                    <div>
-                        <div class="projects-list-icon">
-                            <img class="projects-icon" src="./assets/react-icon.png" />
-                            <img class="projects-icon" src="./assets/nodejs-icon.svg" />
-                            <img class="projects-icon-long" src="./assets/Expressjs-icon.png" />
-                        </div>
-                    </div>
-                    <div class="projects-links">
-                        <div class="projects-links-head">Available on</div>
-                        <div class="projects-links-footer">
-                            <div class="projects-links-list">
-                                <a href="https://apex-tracker101.herokuapp.com/"><img class="projects-icon" src="./assets/desktop-icon.png" /></a>
-                                <a href="https://drive.google.com/file/d/1OLLSxQxqqJ_5C87l6rG-NzbJFD2OvIRa/view?usp=sharing"><img class="projects-icon" src="./assets/android-icon.png" /></a>
-                            </div>
-                            <div class="projects-github">
-                                
-                            </div>
-                        </div> 
-                    </div>
-                </div>
-                <div class="projects-right">
-                    <div class="firstPic">
-                        <img class="projects-ss-desktop" src="./assets/Screenshot/apex-ss-desktop.png"/>
-                    </div>
-                    <div class="secondPic">
-                        <img class="projects-ss-mobile" src="./assets/Screenshot/apex-ss-mobile.png" />
-                    </div>
-                </div>
-            </div>
-            <div class="projects-title">
-                <a href="https://github.com/mohdnajwan/Picture-Media">Picture Media <img class="github-icon" src="./assets/github-icon.svg" /></a>
-            </div>
-            <div class="projects-body">
-                <div class="projects-left">
-                    <div class="projects-desc">
-                        A social media that are built with React Native which users can post images like Instagram wher user can likes, comments, and login with google. Firestore database are used to store user's information and Firebase storage are use to store images.
-                    </div>
-                    <div>
-                        <div class="projects-list-icon">
-                            <img class="projects-icon" src="./assets/react-icon.png" />
-                            <img class="projects-icon-long" src="./assets/firebase-logo-name.png" />
-                        </div>
-                    </div>
-                    <div class="projects-links">
-                        <div class="projects-links-head">Available on</div>
-                        <div class="projects-links-footer">
-                            <div class="projects-links-list">
-                                <img class="projects-icon" src="./assets/android-icon.png" />
-                            </div>
-                            <div class="projects-github">
-                                
-                            </div>
-                        </div> 
-                    </div>
-                </div>
-                <div class="projects-right-2">
-                    <div class="firstPic">
-                        <img class="projects-ss-mobile" src="./assets/Screenshot/igclone-ss-sigin.png" />
-                    </div>
-                    <div class="secondPic">
-                        <img class="projects-ss-mobile" src="./assets/Screenshot/igclone-ss-home.png" />
-                    </div>
-                    <div class="thirdPic">
-                        <img class="projects-ss-mobile" src="./assets/Screenshot/igclone-ss-profile.png" />
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Contact -->
-    <section class="contact" id="contact">
-        <div class="contact-title">
-            Get In Touch
-        </div>
-        <div class="contact-desc">
-            I'm currently avaible and looking for a job. If you have any question that are unrelated to jobs or anything, do contact me!
-        </div>
-        <div class="contact-button-div">
-            <a href="mailto: najwan.work@gmail.com"><button class="contact-button">Contact Me</button></a>
-        </div>
-    </section>
-    <!-- Footer -->
-    <footer>
-        <div class="footers">
-           <div class="footer-icons">
-                <a href="https://github.com/mohdnajwan"><img class="footer-icon" src="./assets/github-icon.svg"/></a>
-                <a href="https://www.linkedin.com/in/mohamad-najwan/"><img class="footer-icon" src="./assets/linkedin-icon.png"/></a>
-            </div> 
-            <div class="footer-text">
-                <a href="http://mohdnajwan.me">Mohamad Najwan</a> &#169 2020
-            </div>
-        </div>
-    </footer>
+      </div>
+      <div>
+        <h3 class="sub">Experience</h3>
+        <ol class="tl">
+          <li class="now"><h3>Senior Systems Engineer</h3><span>Infopro Sdn Bhd · Sep 2020 – now</span><p>Open API development, internal framework work, document processing and production support for a core banking system.</p></li>
+          <li class="now"><h3>Part-time Developer, MyEduSphere</h3><span>Freelance · Aug 2025 – Mar 2026</span><p>Device-distribution system built with Laravel and MySQL.</p></li>
+          <li><h3>Part-time Developer, IRIS</h3><span>Freelance · Dec 2024 – Mar 2025</span><p>Reporting module and vehicle booking system built with Laravel Livewire.</p></li>
+        </ol>
+        <h3 class="sub">Education</h3>
+        <ol class="tl">
+          <li><h3>B.IT (Hons.) Information Systems Engineering</h3><span>Universiti Teknologi MARA, Shah Alam · 2018 – 2020</span><p>CGPA 3.42. Final-year project: Cultural Heritage Digital Platform. Took part in Hackathon Data Terbuka 2019.</p></li>
+          <li><h3>Diploma in Computer Science</h3><span>Universiti Teknologi MARA, Arau · 2015 – 2018</span><p>CGPA 3.46. Took part in Campus Programming Hackathon 2017.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--mute)}
+.jump a:hover{color:var(--ink);border-color:var(--mute)}
+.jump span{font-variant-numeric:tabular-nums;opacity:.65}
+.group{padding-top:48px}
+.group h3.gh{font-size:22px;letter-spacing:-.015em;font-weight:600;margin:0 0 4px}
+.group p.gs{color:var(--mute);margin:0 0 20px;font-size:15px}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,.8fr);gap:10px 32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.meta{font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:6px}
+.status{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.status.live i{background:var(--acc)}
+.proj h4{margin:0 0 6px;font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.proj p{margin:0;color:var(--mute)}
+.side{font-size:15px}
+.side ul{margin:0 0 12px;padding-left:18px;color:var(--mute)}
+.side li{margin-bottom:4px}
+.side ul.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.tags li{font-size:13px;color:var(--ink);background:var(--soft);padding:3px 10px;border-radius:6px;margin:0}
+.gal{grid-column:2 / -1;margin-top:10px}
+.strip{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.shot{aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.shot img,.shot svg{width:100%;height:100%;object-fit:cover;display:block}
+.strip figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.gal.tall .strip figure{flex:0 0 calc((100% - 24px)/3)}
+.gal.tall .shot{aspect-ratio:1/2;max-width:260px}
+.gal.tall .gnav{display:none}
+@media(max-width:600px){.gal.tall .strip figure{flex-basis:62%}.gal.tall .gnav{display:flex}}
+.gnav{display:flex;align-items:center;gap:8px;margin-top:6px}
+.gnav button{font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.gnav button:hover{border-color:var(--ink)}
+.gnav span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:4px}
+@media(max-width:860px){.proj{grid-template-columns:120px minmax(0,1fr)}.side{grid-column:2}}
+@media(max-width:600px){.proj{grid-template-columns:1fr}.side,.gal{grid-column:auto}.meta{flex-direction:row;flex-wrap:wrap;gap:4px 14px}}
+</style>
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lede">Split into my work at Infopro, my own projects, and freelance jobs. A red dot means it's still in progress.</p>
+    <div class="jump" id="jump"></div>
+    <div id="groups"></div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.contact h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.contact p{color:var(--mute);max-width:46ch}
+.links{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.links li{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.links span{font-size:14px;color:var(--mute);width:90px}
+.links a{flex:1;font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+.links a:hover{color:var(--acc)}
+.copy{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.copy:hover{border-color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+</style>
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Contact me</h2>
+      <p>I'm open to senior engineer, Java backend and embedded roles, including in Penang, plus freelance jobs and side project collaborations. Email is the best way to reach me.</p>
+      <a class="btn dark" href="mailto:najwan.work@gmail.com">Send an email →</a>
+    </div>
+    <div>
+      <ul class="links">
+        <li><span>Email</span><a href="mailto:najwan.work@gmail.com" id="em">najwan.work@gmail.com</a><button class="copy" id="cp" type="button">Copy</button></li>
+        <li><span>GitHub</span><a href="https://github.com/mohdnajwan">github.com/mohdnajwan</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mohamad-najwan">linkedin.com/in/mohamad-najwan</a></li>
+        <li><span>Location</span><a href="#top">Petaling Jaya · open to relocate to Penang</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+</style>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Najwan · najwan.work@gmail.com</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+
+<script>
+{
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+
+const G=[
+ {id:"work",t:"Work projects",s:"Projects at Infopro Sdn Bhd on the core banking system, Sep 2020 to now.",items:[
+  {t:"Open API development",st:"Delivered",tag:"API",y:"Team lead",
+   d:"Led a team of three junior engineers building REST APIs that connect the core banking system to outside channels.",
+   b:["APIs for origination, loan applications, transactions and standing instructions","Helped cut in-branch service handling time by 35%"],
+   k:["Java","Spring","REST","Oracle"]},
+  {t:"Core banking framework (CUBA/Jmix)",st:"Ongoing",live:1,tag:"Framework",
+   d:"Maintaining and improving the CUBA/Jmix framework that the core banking system is built on.",
+   b:["Fixed screen navigation, caching and Hibernate insert issues","Supported deployments across multiple servers","Wrote and fixed Oracle SQL and PL/SQL for business logic"],
+   k:["Java","Spring","CUBA / Jmix","Hibernate","Oracle"]},
+  {t:"AI-assisted development",st:"Ongoing",live:1,tag:"AI",
+   d:"Brought AI tools into the team's workflow for code analysis, framework maintenance and documentation.",
+   b:["Faster turnaround on framework changes","Documentation for each module now takes hours instead of days"],
+   k:["Claude Code","Antigravity"]},
+  {t:"OCR loan document processing",st:"Delivered",tag:"Automation",
+   d:"Reads uploaded loan documents with OCR and fills the information into the loan application, so staff don't need to type it in.",
+   b:[],k:["Java","OCR","Oracle"]},
+  {t:"Data import/export utility",st:"Delivered",tag:"Tool",
+   d:"Moves configuration from the base system to new deployments.",
+   b:["Cut manual setup checking by 50%"],
+   k:["Java","Oracle"]},
+  {t:"Credit bureau API integration",st:"Delivered",tag:"Integration",
+   d:"Connected the system to a credit bureau's REST API using OAuth2 client credentials. Worked through the gateway login and IP allowlisting with the provider.",
+   b:["OAuth2 client credentials flow","Tested in UAT from a Tomcat server"],
+   k:["Java","REST","OAuth2","Tomcat"]},
+  {t:"Production support",st:"Delivered",tag:"Support",
+   d:"Fixing issues and handling change requests from users across three projects.",
+   b:["About 25 tickets a month","Root-cause analysis of SQL queries and API integrations to stop repeat issues"],
+   k:["Oracle SQL","PL/SQL","APIs"]}
+ ]},
+ {id:"personal",t:"Personal projects",s:"Things I build in my free time.",items:[
+  {t:"Sekolah Mayah",st:"In development",live:1,tag:"Game",
+   d:"A co-op horror game for up to 4 players, set in a Malaysian school with ghosts from Malaysian folklore like the Pontianak, Pocong and Langsuir.",
+   b:["6 phases, from the school hall to the hostel","Each phase has puzzles and 1 to 3 ghosts to defeat","3D models made in Blender"],
+   k:["Unity","C#","Blender"],
+   g:[{src:"images/mayah-hall.jpg",c:"Phase 1: the school hall at night"},{src:"images/mayah-computer-lab.jpg",c:"Phase 2: the computer lab"},{src:"images/mayah-av-room.jpg",c:"Phase 2: the AV room"}]},
+  {t:"Kopitiam idle game",st:"In development",live:1,tag:"Game",
+   d:"A mobile idle game where you run a Malaysian kopitiam. Serve customers, clean tables, collect money, buy upgrades and open new shops.",
+   b:["Levels start in a kampung and move on to Ipoh","Missions, a daily menu bonus and takeaway (tapau) orders","Rounded cartoon art style"],
+   k:["Unity","C#","Blender","Mobile"],tall:1,
+   g:[{src:"images/kopitiam-kampung.jpg",c:"Kampung: serving rush"},{src:"images/kopitiam-ipoh-busy.jpg",c:"Ipoh: busy kopitiam"},{src:"images/kopitiam-ipoh-cash.jpg",c:"Ipoh: collecting cash"}]},
+  {t:"ACC telemetry and coaching tool",st:"Working",live:1,tag:"Tool",
+   d:"A tool for sim racing in Assetto Corsa Competizione. It records car data while driving, finds mistakes in each corner, shows how much time they cost, and gives coaching tips using Claude.",
+   b:["Reads game data at 60 times per second","Checks braking, speed and throttle in each corner","Remembers repeated mistakes across sessions"],
+   k:["Python","FastAPI","TimescaleDB","Claude API"]},
+  {t:"DevSecOps scanning platform",st:"Built",tag:"DevOps",
+   d:"A pipeline that scans code, dependencies and web apps for security issues on every push, and turns the results into a PDF report.",
+   b:[],k:["GitHub Actions","Semgrep","Trivy","OWASP ZAP"]},
+  {t:"Wedding photo-sharing app",st:"Designed",tag:"Web",
+   d:"A web app where wedding guests upload and view photos from their phones. Designed for about 200 guests at once.",
+   b:[],k:["Laravel","Alpine.js","Tailwind","Cloudflare R2","Postgres"]}
+ ]},
+ {id:"freelance",t:"Freelance projects",s:"Part-time developer work for clients.",items:[
+  {t:"MyEduSphere",st:"Delivered",tag:"Web",y:"Aug 2025 – Mar 2026",
+   d:"A system to manage device distribution for government and private-sector tender projects, like giving laptops to students and teachers.",
+   b:["Covers project and device setup, technician inspection and testing, document sign-off and distribution","Defect tracking and financial reports"],
+   k:["Laravel","MySQL"]},
+  {t:"IRIS (Industrial Relation Information System)",st:"Delivered",tag:"Web",y:"Dec 2024 – Mar 2025",
+   d:"A system for government operations. I built the reporting module and a vehicle booking system, and worked with users to gather requirements and test the workflows.",
+   b:["41 monthly reports across 7 departments, with PDF export and email","Vehicle booking with staff reservations and admin controls"],
+   k:["Laravel Livewire","MySQL"]}
+ ]}
+];
+
+const shot=x=>`<img src="${esc(x.src)}" alt="${esc(x.c)}" loading="lazy">`;
+const gal=(p,gi,pi)=>{
+ if(!p.g)return"";
+ const n=p.g.length;
+ return`<div class="gal${p.tall?" tall":""}"><div class="strip" id="s${gi}-${pi}" tabindex="0" aria-label="${esc(p.t)} images">${p.g.map(x=>`<figure><div class="shot">${shot(x)}</div><figcaption>${esc(x.c)}</figcaption></figure>`).join("")}</div>${n>1?`<div class="gnav" data-s="s${gi}-${pi}"><button type="button" data-d="-1" aria-label="Previous image">←</button><button type="button" data-d="1" aria-label="Next image">→</button><span>1 / ${n}</span></div>`:""}</div>`;
+};
+document.getElementById("jump").innerHTML=G.map(g=>`<a href="#${g.id}">${esc(g.t.replace(" projects",""))}<span>${g.items.length}</span></a>`).join("");
+document.getElementById("groups").innerHTML=G.map((g,gi)=>`<div class="group" id="${g.id}"><h3 class="gh">${esc(g.t)}</h3><p class="gs">${esc(g.s)}</p><ul class="plist">${[...g.items].sort((x,y)=>(y.live||0)-(x.live||0)).map((p,pi)=>`<li class="proj">
+ <div class="meta"><span class="status${p.live?" live":""}"><i></i>${esc(p.st)}</span><span>${esc(p.tag)}</span>${p.y?`<span>${esc(p.y)}</span>`:""}</div>
+ <div><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p></div>
+ <div class="side">${p.b.length?`<ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<ul class="tags">${p.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ ${gal(p,gi,pi)}
+</li>`).join("")}</ul></div>`).join("");
+
+const idx=s=>{const k=[...s.children];let best=0,d=1e9;k.forEach((c,i)=>{const v=Math.abs(c.offsetLeft-s.offsetLeft-s.scrollLeft);if(v<d){d=v;best=i}});return best};
+document.querySelectorAll(".gnav").forEach(nv=>{
+ const s=document.getElementById(nv.dataset.s),lab=nv.querySelector("span"),n=s.children.length;
+ const go=d=>{const i=Math.max(0,Math.min(n-1,idx(s)+d));s.scrollTo({left:s.children[i].offsetLeft-s.offsetLeft,behavior:"smooth"})};
+ nv.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.d)});
+ s.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});
+ s.addEventListener("scroll",()=>{lab.textContent=`${idx(s)+1} / ${n}`},{passive:true});
+});
+
+const cp=document.getElementById("cp");
+cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("em").textContent);cp.textContent="Copied"}catch(e){cp.textContent="Copy failed"}setTimeout(()=>cp.textContent="Copy",1600)});
+document.getElementById("yr").textContent=new Date().getFullYear();
+}
+</script>
 </body>
 </html>

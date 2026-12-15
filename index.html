@@ -3,185 +3,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Najwan — Senior Systems Engineer</title>
+<title>Najwan · Senior Systems Engineer</title>
+<meta name="description" content="Najwan builds core banking systems in Java, Spring and Oracle, and makes games and tools on the side. A short drive through his projects.">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d18" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Najwan · Senior Systems Engineer">
+<meta property="og:description" content="Core banking by day. Games and tools by night. A short drive through my projects.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/mayah-hall.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23d62839'/%3E%3C/svg%3E">
+<script>
+  // Set the theme before first paint so the page never flashes the wrong mood.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) { saved = null; }
+    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE  plain and direct, an engineer showing his work
-   IDEA   a portfolio: a few projects told properly, the rest as a tidy index
-   PICTURE screenshots and simple flow diagrams of how each project works
-   COLOUR white / near-black ink / one red for what is active; night is ink ground
-   TYPE   Geist throughout, weight contrast does the work
-   LAYOUT laptop: name and section links fixed on the left, work scrolls on the right; phone: one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f10);--ink:light-dark(#111213,#ecedee);--mute:light-dark(#62666c,#9a9ea4);--line:light-dark(#e6e7e9,#24262a);--soft:light-dark(#f5f5f6,#17191b);--acc:light-dark(#d62839,#ff5a67)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 8px}
-.lede{color:var(--mute);margin:0 0 36px;max-width:60ch}
-section{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--line)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
-.tags li{font-size:13px;background:var(--soft);padding:3px 10px;border-radius:6px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--line);transition:border-color .2s}
-.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn:hover{border-color:var(--ink)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/content.css">
+<script type="importmap">
+  { "imports": { "three": "./vendor/three/three.module.min.js" } }
+</script>
+<link rel="modulepreload" href="js/main.js">
 </head>
 <body>
-<style>
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 max(5vw,16px)}
-.mark{font-weight:600;text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark i{width:9px;height:9px;border-radius:50%;background:var(--acc)}
-.top ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-.top ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;color:var(--mute);border-radius:8px}
-.shell{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.side{padding-block:clamp(48px,9vw,96px) 24px}
-.side h1{font-size:clamp(40px,7vw,56px);line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:0 0 18px}
-.side h1 b{display:block;font-weight:600;color:var(--mute);font-size:.62em;letter-spacing:-.02em;margin-top:6px}
-.side .intro{color:var(--mute);font-size:17px;max-width:46ch;margin:0 0 28px}
-.toc{display:none}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.social{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:22px 0 0;padding:0;font-size:15px}
-.social a{text-decoration:none;color:var(--mute)}
-.social a:hover{color:var(--ink)}
-main section{border-top:1px solid var(--line);padding-block:clamp(48px,7vw,88px)}
-@media(min-width:1024px){
-.top{display:none}
-.shell{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:72px}
-.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding-block:88px 48px}
-.toc{display:block;list-style:none;margin:36px 0 0;padding:0}
-.toc a{display:flex;align-items:center;gap:14px;min-height:40px;text-decoration:none;color:var(--mute);font-size:15px}
-.toc a::before{content:"";width:28px;height:1px;background:currentColor;transition:width .2s}
-.toc a:hover,.toc a.on{color:var(--ink)}
-.toc a.on::before{width:56px}
-.social{margin-top:auto}
-main section:first-of-type{border-top:0;padding-top:88px}
-}
-</style>
-<header class="top"><div class="in">
+<a class="skip" href="#experience">Skip to content</a>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="bar">
   <a class="mark" href="#top"><i></i>Najwan</a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
-</div></header>
-<div class="shell" id="top">
-  <aside class="side">
-    <h1>Najwan<b>Senior Systems Engineer</b></h1>
-    <p class="intro">I build core banking systems in Java, Spring and Oracle. Outside work I make games in Unity and tools for things I care about.</p>
-    <div class="cta"><a class="btn dark" href="resume.pdf">Download resume</a><a class="btn" href="mailto:najwan.work@gmail.com">Email me</a></div>
-    <ul class="toc" id="toc">
-      <li><a href="#now">Now</a></li>
-      <li><a href="#work">Selected work</a></li>
-      <li><a href="#more">More projects</a></li>
-      <li><a href="#about">About</a></li>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li class="nav-extra"><a href="#mayah">Projects</a></li>
+      <li class="nav-tiny"><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <ul class="social">
-      <li><a href="https://github.com/mohdnajwan">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/mohamad-najwan">LinkedIn</a></li>
-      <li><a href="mailto:najwan.work@gmail.com">najwan.work@gmail.com</a></li>
-    </ul>
-  </aside>
-  <main>
-<style>
-.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.now li{padding:16px 0;border-bottom:1px solid var(--line)}
-.now b{display:block;font-weight:600}
-.now span{display:block;color:var(--mute);font-size:15px;margin-top:2px}
-.now b i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:8px;vertical-align:middle}
-.upd{font-size:14px;color:var(--mute);margin-top:14px}
-@media(max-width:700px){.now{grid-template-columns:1fr}}
-</style>
-<section id="now">
-  <h2>Now</h2>
-  <p class="lede">What I'm working on these days.</p>
-  <ul class="now">
-    <li><b>Sekolah Mayah<i></i></b><span>Building phases 1 and 2 of my co-op horror game: the school hall, computer lab and AV room.</span></li>
-    <li><b>Kopitiam idle game<i></i></b><span>Adding levels and upgrades. Kampung and Ipoh are playable so far.</span></li>
-    <li><b>AI at work<i></i></b><span>Using Claude Code and Antigravity to speed up framework work and documentation at Infopro.</span></li>
-    <li><b>Embedded programming</b><span>Open to exploring it next, and working closer to hardware.</span></li>
-  </ul>
-  <p class="upd">Updated December 2026</p>
-</section>
-<style>
-.case{padding-block:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
-.case:first-of-type{border-top:0;padding-top:8px}
-.chead{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px 32px;margin-bottom:20px}
-.kicker{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:0;margin-bottom:6px}
-.kicker span{white-space:nowrap}
-.kicker span+span::before{content:"·";margin:0 7px}
-.kicker .live{color:var(--ink)}
-.kicker .live::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:7px;vertical-align:middle}
-.case h3{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:600;margin:0}
-.media{margin-bottom:24px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
-.three h4{font-size:15px;font-weight:600;margin:0 0 6px}
-.three p,.three ul{margin:0;color:var(--mute);font-size:15px}
-.three ul{padding-left:18px}
-.three li{margin-bottom:4px}
-.big{font-size:clamp(34px,4vw,44px);line-height:1;font-weight:600;letter-spacing:-.03em;color:var(--ink);display:block;margin:2px 0 6px}
-@media(max-width:760px){.three{grid-template-columns:1fr}}
-/* gallery */
-.strip{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px}
-.strip::-webkit-scrollbar{display:none}
-.strip figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
-.shot{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
-.shot img{width:100%;height:100%;object-fit:cover}
-.strip figcaption{font-size:14px;color:var(--mute);margin-top:8px}
-.gnav{display:flex;align-items:center;gap:8px;margin-top:6px}
-.gnav button{font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.gnav button:hover{border-color:var(--ink)}
-.gnav span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:4px}
-/* flow diagram */
-.flow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:clamp(18px,3vw,32px)}
-.st{position:relative;padding:0 22px}
-.st:first-child{padding-left:0}
-.st+.st{border-left:1px dashed color-mix(in srgb,var(--mute) 45%,transparent)}
-.st+.st::before{content:"→";position:absolute;left:-9px;top:8px;background:var(--soft);color:var(--mute);font-size:15px;line-height:1}
-.st b{display:block;font-size:16px;margin-bottom:4px}
-.st small{display:block;font-size:14px;color:var(--mute);line-height:1.45}
-.st.hot b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
-.fcap{font-size:14px;color:var(--mute);margin-top:8px}
-@media(max-width:760px){.flow{grid-template-columns:1fr}.st{padding:14px 0 14px 0}.st:first-child{padding-top:0}.st+.st{border-left:0;border-top:1px dashed color-mix(in srgb,var(--mute) 45%,transparent)}.st+.st::before{content:"↓";left:0;top:-10px;padding-right:6px}}
-</style>
-<section id="work">
-  <div>
-    <h2>Selected work</h2>
-    <p class="lede">Three projects in detail, with how I built them.</p>
+  </nav>
+  <button class="mode" id="mode" type="button">
+    <span class="mode-icon" aria-hidden="true"></span><span class="mode-label">Night</span>
+  </button>
+</header>
 
-    <article class="case">
+<nav class="rail" aria-label="Stops on the drive">
+  <ol id="rail">
+    <li><a href="#top"><span>Home</span></a></li>
+    <li><a href="#experience"><span>Experience</span></a></li>
+    <li><a href="#mayah"><span>Sekolah Mayah</span></a></li>
+    <li><a href="#kopitiam"><span>Kopitiam</span></a></li>
+    <li><a href="#racing"><span>Racing</span></a></li>
+    <li><a href="#about"><span>About</span></a></li>
+    <li><a href="#contact"><span>Contact</span></a></li>
+  </ol>
+</nav>
+
+<div class="hud" aria-hidden="true">
+  <span class="hud-km"><b id="km">00.0</b> km</span>
+  <span class="hud-stop"><span id="stopno">01</span>/07 <span id="stopname">Kampung house</span></span>
+</div>
+
+<main>
+  <section class="hero" id="top" data-stop>
+    <div class="hero-in">
+      <p class="eyebrow">Senior Systems Engineer · Petaling Jaya</p>
+      <h1>Najwan</h1>
+      <p class="intro">I build core banking systems in Java, Spring and Oracle. Outside work I make games in Unity and tools for things I care about.</p>
+      <div class="cta">
+        <a class="btn solid" href="resume.pdf">Download resume</a>
+        <a class="btn" href="mailto:najwan.work@gmail.com">Email me</a>
+      </div>
+    </div>
+    <a class="hint" href="#experience"><span class="hint-key">Scroll</span> <span id="hint-text">to drive through my work</span> <span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section class="stop" id="experience" data-stop>
+    <div class="card">
+      <p class="stopno">02 · Office tower</p>
+      <h2>Experience</h2>
+      <p class="lede">Six years building core banking systems, plus part-time Laravel projects for clients.</p>
+      <div class="xp-wrap">
+        <ol class="xp" role="list" tabindex="0" aria-label="Job history, newest first. Scroll inside the list to see more.">
+          <li class="now-job">
+            <p class="when"><time datetime="2020-09">Sep 2020</time> – Present</p>
+            <h3>Senior Systems Engineer</h3>
+            <p class="org">Infopro Sdn Bhd · Petaling Jaya · Full-time</p>
+            <h4>Open API</h4>
+            <ul>
+              <li>Led a team of three junior engineers building REST APIs that connect the core banking system to outside channels</li>
+              <li>Origination, loan applications, transactions and standing instructions: <b>35% less</b> time handling these services in branch</li>
+            </ul>
+            <h4>Framework and tools</h4>
+            <ul>
+              <li>Maintain the CUBA/Jmix framework the banking system runs on</li>
+              <li>AI-assisted development with Claude Code and Antigravity: docs now take hours per module, not days</li>
+              <li>OCR workflow that reads uploaded loan documents and fills in the loan application</li>
+              <li>Data import/export utility for new deployments: <b>50% fewer</b> manual setup checks</li>
+              <li>OAuth2 integration with a credit bureau's REST API</li>
+            </ul>
+            <h4>Production support</h4>
+            <ul>
+              <li>About 25 tickets a month across three projects, with root-cause fixes in SQL and API integrations</li>
+            </ul>
+            <ul class="tags"><li>Java</li><li>Spring</li><li>Oracle</li><li>Jmix</li><li>REST</li></ul>
+          </li>
+          <li>
+            <p class="when"><time datetime="2025-08">Aug 2025</time> – <time datetime="2026-03">Mar 2026</time></p>
+            <h3>MyEduSphere</h3>
+            <p class="org">Part-time developer</p>
+            <ul>
+              <li>Device distribution system for government and private tender projects, such as laptops for students and teachers</li>
+              <li>Workflows from project and device setup to technician inspection, sign-off and handover</li>
+              <li>Defect tracking and financial reports</li>
+            </ul>
+            <ul class="tags"><li>Laravel</li><li>MySQL</li></ul>
+          </li>
+          <li>
+            <p class="when"><time datetime="2024-12">Dec 2024</time> – <time datetime="2025-03">Mar 2025</time></p>
+            <h3>IRIS</h3>
+            <p class="org">Part-time developer · Industrial Relation Information System</p>
+            <ul>
+              <li>Reporting module for 41 monthly reports across seven departments, with PDF export and email</li>
+              <li>Vehicle booking system with staff reservations and admin controls</li>
+              <li>Worked with stakeholders on requirements and testing</li>
+            </ul>
+            <ul class="tags"><li>Laravel Livewire</li></ul>
+          </li>
+        </ol>
+      </div>
+      <p class="xp-hint" aria-hidden="true">Scroll the list ↓</p>
+    </div>
+  </section>
+
+  <section class="stop" id="mayah" data-stop>
+    <article class="card wide case">
+      <p class="stopno">03 · Sekolah Mayah</p>
+      <p class="section-title">Projects · what I'm working on now</p>
       <div class="chead">
         <div>
           <div class="kicker"><span class="live">In development</span><span>Personal</span><span>Game</span></div>
-          <h3>Sekolah Mayah</h3>
+          <h2>Sekolah Mayah</h2>
         </div>
         <ul class="tags"><li>Unity</li><li>C#</li><li>Blender</li></ul>
       </div>
       <div class="media" data-gal>
-        <div class="strip" tabindex="0" aria-label="Sekolah Mayah screenshots">
-          <figure><div class="shot"><img src="images/mayah-hall.jpg" alt="School hall at night with rows of exam desks"></div><figcaption>Phase 1: the school hall at night</figcaption></figure>
-          <figure><div class="shot"><img src="images/mayah-computer-lab.jpg" alt="Dark computer lab with old CRT monitors"></div><figcaption>Phase 2: the computer lab</figcaption></figure>
-          <figure><div class="shot"><img src="images/mayah-av-room.jpg" alt="Plastic chairs in a dark AV room"></div><figcaption>Phase 2: the AV room</figcaption></figure>
+        <div class="strip" tabindex="0" role="region" aria-label="Sekolah Mayah screenshots, use arrow keys to browse">
+          <figure><div class="shot"><img src="images/mayah-hall.jpg" alt="School hall at night with rows of exam desks" loading="lazy" decoding="async"></div><figcaption>Phase 1: the school hall at night</figcaption></figure>
+          <figure><div class="shot"><img src="images/mayah-computer-lab.jpg" alt="Dark computer lab with old CRT monitors" loading="lazy" decoding="async"></div><figcaption>Phase 2: the computer lab</figcaption></figure>
+          <figure><div class="shot"><img src="images/mayah-av-room.jpg" alt="Plastic chairs in a dark AV room" loading="lazy" decoding="async"></div><figcaption>Phase 2: the AV room</figcaption></figure>
         </div>
-        <div class="gnav"><button type="button" data-d="-1" aria-label="Previous image">←</button><button type="button" data-d="1" aria-label="Next image">→</button><span>1 / 3</span></div>
+        <div class="gnav"><button type="button" data-d="-1" aria-label="Previous image">←</button><button type="button" data-d="1" aria-label="Next image">→</button><span aria-live="polite">1 / 3</span></div>
       </div>
       <div class="three">
-        <div><h4>The idea</h4><p>A co-op horror game for up to 4 players, set in a Malaysian school at night. The ghosts come from Malaysian folklore: Pontianak, Pocong, Langsuir and Hantu Galah.</p></div>
-        <div><h4>What I'm building</h4><ul><li>6 story phases, from the school hall to the hostel</li><li>Each phase mixes puzzles with 1 to 3 ghosts, and each ghost needs different tools to beat</li><li>A phase framework for intro cards, cutscenes and a results summary</li></ul></div>
-        <div><h4>How I make the art</h4><p>I build the school and props in Blender from reference images, keeping them low-poly so the game runs well, then bring them into Unity.</p></div>
+        <div><h3>The idea</h3><p>A co-op horror game for up to 4 players, set in a Malaysian school at night. The ghosts come from Malaysian folklore: Pontianak, Pocong, Langsuir and Hantu Galah.</p></div>
+        <div><h3>What I'm building</h3><ul><li>6 story phases, from the school hall to the hostel</li><li>Each phase mixes puzzles with 1 to 3 ghosts, and each ghost needs different tools to beat</li><li>A phase framework for intro cards, cutscenes and a results summary</li></ul></div>
+        <div><h3>How I make the art</h3><p>I build the school and props in Blender from reference images, keeping them low-poly so the game runs well, then bring them into Unity.</p></div>
       </div>
     </article>
+  </section>
 
-    <article class="case">
+  <section class="stop" id="kopitiam" data-stop>
+    <article class="card wide case">
+      <p class="stopno">04 · Kopitiam row</p>
+      <div class="chead">
+        <div>
+          <div class="kicker"><span class="live">In development</span><span>Personal</span><span>Mobile game</span></div>
+          <h2>Kopitiam idle game</h2>
+        </div>
+      </div>
+      <div class="kopi">
+        <div>
+          <p>Run a kopitiam: serve customers, upgrade the shop and open new branches. The Kampung and Ipoh levels are playable so far, and I'm adding more levels and upgrades.</p>
+          <h3>Also built</h3>
+          <ul class="mini">
+            <li><b>DevSecOps scanning platform</b><span>Scans code, dependencies and web apps on every push with Semgrep, Trivy and OWASP ZAP, then makes a PDF report.</span></li>
+            <li><b>Wedding photo-sharing app</b><span>Guests upload photos from their phones. Laravel, Cloudflare R2 and Postgres, designed for 200 guests at once.</span></li>
+          </ul>
+        </div>
+        <div class="phones"><img src="images/kopitiam-kampung.jpg" alt="Kampung level gameplay" loading="lazy" decoding="async"><img src="images/kopitiam-ipoh-busy.jpg" alt="Ipoh level gameplay" loading="lazy" decoding="async"><img src="images/kopitiam-ipoh-cash.jpg" alt="Collecting cash in Ipoh" loading="lazy" decoding="async"></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="stop" id="racing" data-stop>
+    <article class="card wide case">
+      <p class="stopno">05 · Circuit</p>
       <div class="chead">
         <div>
           <div class="kicker"><span class="live">Working</span><span>Personal</span><span>Tool</span></div>
-          <h3>Sim racing telemetry and AI coach</h3>
+          <h2>Sim racing telemetry and AI coach</h2>
         </div>
         <ul class="tags"><li>Python</li><li>FastAPI</li><li>TimescaleDB</li><li>Claude API</li></ul>
       </div>
@@ -195,165 +211,72 @@ main section:first-of-type{border-top:0;padding-top:88px}
         <p class="fcap">How data moves from the game to coaching notes.</p>
       </div>
       <div class="three">
-        <div><h4>The problem</h4><p>A driver knows a lap was slow, but not where the time went or why. Looking through raw telemetry by hand takes too long.</p></div>
-        <div><h4>What I built</h4><ul><li>A Windows agent that reads physics and graphics data from the game</li><li>Per-corner checks: braking point, trail braking, minimum speed, throttle point, coasting</li><li>A coach with strict rules: grounded in the data, max 3 priorities, JSON output</li></ul></div>
-        <div><h4>The tricky part</h4><p>Two laps never line up in time, so comparing them second by second is wrong. I resample every lap onto a 1-metre grid along the track, so each corner is compared at the same point.</p></div>
+        <div><h3>The problem</h3><p>A driver knows a lap was slow, but not where the time went or why. Looking through raw telemetry by hand takes too long.</p></div>
+        <div><h3>What I built</h3><ul><li>A Windows agent that reads physics and graphics data from the game</li><li>Per-corner checks: braking point, trail braking, minimum speed, throttle point, coasting</li><li>A coach with strict rules: grounded in the data, max 3 priorities, JSON output</li></ul></div>
+        <div><h3>The tricky part</h3><p>Two laps never line up in time, so comparing them second by second is wrong. I resample every lap onto a 1-metre grid along the track, so each corner is compared at the same point.</p></div>
       </div>
     </article>
+  </section>
 
-    <article class="case">
-      <div class="chead">
-        <div>
-          <div class="kicker"><span>Delivered</span><span>Work at Infopro</span><span>Team lead</span></div>
-          <h3>Open API for core banking</h3>
-        </div>
-        <ul class="tags"><li>Java</li><li>Spring</li><li>REST</li><li>Oracle</li></ul>
-      </div>
-      <div class="media">
-        <div class="flow" style="--n:3">
-          <div class="st"><b>Outside channels</b><small>Apps and partner systems</small></div>
-          <div class="st hot"><b>Open API layer</b><small>REST APIs my team built and maintains</small></div>
-          <div class="st"><b>Core banking system</b><small>Origination, loan applications, transactions, standing instructions</small></div>
-        </div>
-        <p class="fcap">Where the APIs sit between customers and the bank.</p>
-      </div>
-      <div class="three">
-        <div><h4>The problem</h4><p>Many services needed a branch visit because outside channels had no way to talk to the core banking system.</p></div>
-        <div><h4>What I did</h4><ul><li>Led a team of three junior engineers</li><li>Built REST APIs for origination, loan applications, transactions and standing instructions</li><li>Kept the integrations running in production</li></ul></div>
-        <div><h4>The result</h4><span class="big">35%</span><p>less time spent handling these services in branch.</p></div>
-      </div>
-    </article>
-  </div>
-</section>
-<style>
-.idx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,48px)}
-.idx h3{font-size:15px;font-weight:600;margin:0 0 4px}
-.idx>div>p{font-size:14px;color:var(--mute);margin:0 0 12px}
-.idx ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.idx li{padding:14px 0;border-bottom:1px solid var(--line)}
-.idx li b{display:block;font-weight:600;font-size:16px}
-.idx li b i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:8px;vertical-align:middle}
-.idx li span{display:block;font-size:14px;color:var(--mute);line-height:1.5;margin-top:2px}
-.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.phones img{aspect-ratio:1/2;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-@media(max-width:860px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.idx{grid-template-columns:1fr}}
-</style>
-<section id="more">
-  <div>
-    <h2>More projects</h2>
-    <p class="lede">Everything else, in short. A red dot means it's still in progress.</p>
-    <div class="idx">
-      <div>
-        <h3>Personal</h3><p>Built in my free time.</p>
-        <ul>
-          <li><b>Kopitiam idle game<i></i></b><span>Mobile game: run a kopitiam, serve customers, upgrade and open new shops. Kampung and Ipoh levels so far.</span>
-            <div class="phones"><img src="images/kopitiam-kampung.jpg" alt="Kampung level gameplay"><img src="images/kopitiam-ipoh-busy.jpg" alt="Ipoh level gameplay"><img src="images/kopitiam-ipoh-cash.jpg" alt="Collecting cash in Ipoh"></div></li>
-          <li><b>DevSecOps scanning platform</b><span>Scans code, dependencies and web apps on every push with Semgrep, Trivy and OWASP ZAP, then makes a PDF report.</span></li>
-          <li><b>Wedding photo-sharing app</b><span>Guests upload photos from their phones. Laravel, Cloudflare R2 and Postgres, designed for 200 guests at once.</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Work at Infopro</h3><p>Core banking system, Sep 2020 to now.</p>
-        <ul>
-          <li><b>CUBA/Jmix framework<i></i></b><span>Maintaining the framework the banking system runs on.</span></li>
-          <li><b>AI-assisted development<i></i></b><span>Claude Code and Antigravity for code analysis and docs. Docs now take hours per module, not days.</span></li>
-          <li><b>OCR loan documents</b><span>Reads uploaded loan documents and fills in the loan application.</span></li>
-          <li><b>Data import/export utility</b><span>Moves configuration to new deployments. Cut manual setup checks by 50%.</span></li>
-          <li><b>Credit bureau API</b><span>OAuth2 integration with a credit bureau's REST API.</span></li>
-          <li><b>Production support</b><span>About 25 tickets a month across three projects, with root-cause fixes.</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Freelance</h3><p>Part-time developer for clients.</p>
-        <ul>
-          <li><b>MyEduSphere</b><span>Aug 2025 – Mar 2026. Device distribution system for tender projects, from inspection to sign-off. Laravel and MySQL.</span></li>
-          <li><b>IRIS</b><span>Dec 2024 – Mar 2025. Industrial Relation Information System: 41 monthly reports across 7 departments, plus vehicle booking. Laravel Livewire.</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-<style>
-.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
-.about p{margin:0 0 16px;max-width:62ch}
-.facts{margin:0;border-top:1px solid var(--line)}
-.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-.facts dt{font-size:14px;color:var(--mute);white-space:nowrap}
-.facts dd{margin:0;text-align:right;font-weight:500}
-@media(max-width:760px){.about{grid-template-columns:1fr}}
-</style>
-<section id="about">
-  <div class="about">
-    <div>
+  <section class="stop" id="about" data-stop>
+    <div class="card">
+      <p class="stopno">06 · Home and campus</p>
       <h2>About me</h2>
-      <p>I've been at Infopro Sdn Bhd since 2020, working on a core banking system for loans, accounting and payments. I led the Open API team, and now work on the internal framework, document processing and production support.</p>
-      <p>I also take part-time freelance jobs building Laravel systems. In my free time I make games and tools. I'm also open to exploring embedded programming and working closer to hardware.</p>
-      <div class="cta"><a class="btn dark" href="resume.pdf">Download resume</a></div>
+      <div class="about">
+        <div>
+          <p>I've been at Infopro Sdn Bhd since 2020, working on a core banking system for loans, accounting and payments. I led the Open API team, and now work on the internal framework, document processing and production support.</p>
+          <p>I also take part-time freelance jobs building Laravel systems. In my free time I make games and tools. Next, I'd like to explore embedded programming and work closer to hardware.</p>
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Senior Systems Engineer, Infopro</dd></div>
+            <div><dt>Experience</dt><dd>6+ years</dd></div>
+            <div><dt>Main stack</dt><dd>Java · Spring · Oracle · Jmix</dd></div>
+            <div><dt>Also</dt><dd>Laravel · Python · Unity</dd></div>
+            <div><dt>Location</dt><dd>Petaling Jaya · open to Penang</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3 class="edu-title">Education</h3>
+          <ol class="edu">
+            <li>
+              <p class="when"><time datetime="2018">2018</time> – <time datetime="2020">2020</time></p>
+              <h4>B.IT (Hons.) Information Systems Engineering</h4>
+              <p class="org">Universiti Teknologi MARA, Shah Alam · CGPA 3.42</p>
+              <p>Final-year project: a cultural heritage platform in Laravel. Took part in the Data Terbuka online hackathon 2019 with a weather-tracking app.</p>
+            </li>
+            <li>
+              <p class="when"><time datetime="2015">2015</time> – <time datetime="2018">2018</time></p>
+              <h4>Diploma in Computer Science</h4>
+              <p class="org">Universiti Teknologi MARA, Arau · CGPA 3.46</p>
+              <p>Took part in the Campus Programming Hackathon 2017.</p>
+            </li>
+          </ol>
+          <div class="cta"><a class="btn solid" href="resume.pdf">Download resume</a></div>
+        </div>
+      </div>
     </div>
-    <dl class="facts">
-      <div><dt>Role</dt><dd>Senior Systems Engineer, Infopro</dd></div>
-      <div><dt>Experience</dt><dd>6+ years</dd></div>
-      <div><dt>Main stack</dt><dd>Java · Spring · Oracle · Jmix</dd></div>
-      <div><dt>Also</dt><dd>Laravel · Python · Unity</dd></div>
-      <div><dt>Education</dt><dd>B.IT (Hons.), UiTM</dd></div>
-      <div><dt>Location</dt><dd>Petaling Jaya · open to Penang</dd></div>
-    </dl>
-  </div>
-</section>
-<style>
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
-.contact h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.03em}
-.contact p{color:var(--mute);max-width:46ch}
-.links{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.links li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
-.links span{font-size:14px;color:var(--mute);width:90px}
-.links a{flex:1;font-weight:500;text-decoration:none;overflow-wrap:anywhere}
-.links a:hover{color:var(--acc)}
-.copy{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer a{text-decoration:none}
-@media(max-width:760px){.contact{grid-template-columns:1fr}}
-</style>
-<section id="contact">
-  <div class="contact">
-    <div>
-      <h2>Contact me</h2>
-      <p>I'm open to senior engineer, Java backend and embedded roles, including in Penang, plus freelance jobs and side project collaborations.</p>
-      <a class="btn dark" href="mailto:najwan.work@gmail.com">Send an email →</a>
+  </section>
+
+  <section class="stop" id="contact" data-stop>
+    <div class="card">
+      <p class="stopno">07 · To Penang</p>
+      <h2 class="contact-title">Contact me</h2>
+      <p class="lede">I'm open to senior engineer, Java backend and embedded roles, including in Penang, plus freelance jobs and side project collaborations.</p>
+      <ul class="links">
+        <li><span>Email</span><a href="mailto:najwan.work@gmail.com" id="em">najwan.work@gmail.com</a><button class="copy" id="cp" type="button">Copy</button></li>
+        <li><span>GitHub</span><a href="https://github.com/mohdnajwan">github.com/mohdnajwan</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mohamad-najwan">linkedin.com/in/mohamad-najwan</a></li>
+        <li><span>Resume</span><a href="resume.pdf">Download PDF</a></li>
+      </ul>
+      <a class="btn solid" href="mailto:najwan.work@gmail.com">Send an email →</a>
     </div>
-    <ul class="links">
-      <li><span>Email</span><a href="mailto:najwan.work@gmail.com" id="em">najwan.work@gmail.com</a><button class="copy" id="cp" type="button">Copy</button></li>
-      <li><span>GitHub</span><a href="https://github.com/mohdnajwan">github.com/mohdnajwan</a></li>
-      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mohamad-najwan">linkedin.com/in/mohamad-najwan</a></li>
-      <li><span>Resume</span><a href="resume.pdf">Download PDF</a></li>
-    </ul>
-  </div>
-</section>
-  </main>
-</div>
-<style>
-footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
-footer .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer a{text-decoration:none}
-</style>
-<footer><div class="in"><span>© <span id="yr">2026</span> Najwan</span><a href="#top">Back to top ↑</a></div></footer>
-<script>
-{
-document.querySelectorAll("[data-gal]").forEach(g=>{
- const s=g.querySelector(".strip"),lab=g.querySelector(".gnav span"),n=s.children.length;
- const idx=()=>{let b=0,d=1e9;[...s.children].forEach((c,i)=>{const v=Math.abs(c.offsetLeft-s.scrollLeft);if(v<d){d=v;b=i}});return b};
- const go=d=>{const i=Math.max(0,Math.min(n-1,idx()+d));s.scrollTo({left:s.children[i].offsetLeft,behavior:"smooth"})};
- g.querySelector(".gnav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.d)});
- s.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});
- s.addEventListener("scroll",()=>{lab.textContent=`${idx()+1} / ${n}`},{passive:true});
-});
-const cp=document.getElementById("cp");
-cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("em").textContent);cp.textContent="Copied"}catch(e){cp.textContent="Copy failed"}setTimeout(()=>cp.textContent="Copy",1600)});
-const tl=[...document.querySelectorAll("#toc a")];const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tl.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});document.querySelectorAll("main section").forEach(x=>io.observe(x));
-document.getElementById("yr").textContent=new Date().getFullYear();
-}
-</script>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© <span id="yr">2026</span> Najwan. Built by hand with three.js.</span>
+  <a href="#top">Back to the start ↑</a>
+</footer>
+
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

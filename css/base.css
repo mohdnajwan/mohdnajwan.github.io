@@ -1,0 +1,101 @@
+/* VOICE   plain and direct, an engineer showing his work
+   IDEA    a short drive through a low-poly Malaysian town; each stop is a project
+   COLOUR  day: warm paper and late-afternoon sky. night: navy and sodium lamps.
+           one red (the car) marks what is active, in both moods
+   TYPE    Geist for words, Geist Mono for the dashboard bits (km, stop numbers)
+   LAYOUT  laptop: reading cards on the left, the town on the right
+           phone: the town on top, cards slide up over it */
+
+:root {
+  color-scheme: light;
+  --bg: #fbfaf7;
+  --ink: #141414;
+  --mute: #5d6067;
+  --line: rgba(20, 20, 20, 0.12);
+  --soft: rgba(20, 20, 20, 0.045);
+  --acc: #d62839;
+  --card: rgba(251, 250, 247, 0.88);
+  --card-edge: rgba(255, 255, 255, 0.7);
+  --shadow: 0 24px 60px -24px rgba(40, 30, 10, 0.35);
+  --sky-a: #4f94d4;
+  --sky-b: #f6d6a4;
+  --land: #93ad5f;
+  --pad: max(5vw, 20px);
+  --bar: 64px;
+  --sans: Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0d18;
+  --ink: #eef0f4;
+  --mute: #9ba2b0;
+  --line: rgba(255, 255, 255, 0.12);
+  --soft: rgba(255, 255, 255, 0.055);
+  --acc: #ff5a67;
+  --card: rgba(11, 13, 26, 0.8);
+  --card-edge: rgba(255, 255, 255, 0.08);
+  --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --sky-a: #03060f;
+  --sky-b: #1c1d44;
+  --land: #121d1a;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 12px); }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.6s, color 0.6s;
+}
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { margin: 0; font-weight: 600; }
+
+h2 { font-size: clamp(28px, 3.2vw, 38px); line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 8px; }
+h3 { font-size: 15px; line-height: 1.35; }
+
+.lede { color: var(--mute); margin: 0 0 28px; max-width: 60ch; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.tags li { font: 500 12.5px/1 var(--mono); background: var(--soft); border: 1px solid var(--line); padding: 6px 9px; border-radius: 6px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 46px; padding: 0 20px; border-radius: 999px;
+  text-decoration: none; font-weight: 500;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  transition: border-color 0.2s, transform 0.2s, background-color 0.2s;
+}
+.btn:hover { border-color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.solid:hover { background: var(--acc); border-color: var(--acc); color: #fff; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.live::after, .now b i, .idx li b i {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--acc); margin-left: 8px; vertical-align: middle;
+}
+
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 4px; }
+
+.skip {
+  position: fixed; left: 12px; top: -60px; z-index: 50;
+  background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px;
+}
+.skip:focus { top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "mohdnajwan.github.io",
+  "private": true,
+  "type": "module",
+  "description": "Najwan's portfolio. Static site, no build step: three.js is vendored in vendor/three.",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "npx --yes http-server -p 8080 -c-1 ."
+  }
+}

@@ -52,12 +52,34 @@ function wantsLightweight() {
   return Boolean(navigator.connection && navigator.connection.saveData);
 }
 
+// Every module the 3D scene needs. Without these hints the browser finds them one import level
+// at a time (index → drive → town → landmarks-b → kopitiam → helpers), a round trip per level.
+const SCENE_MODULES = [
+  "../vendor/three/three.module.min.js",
+  "./scene/index.js", "./scene/drive.js", "./scene/helpers.js", "./scene/palette.js", "./scene/props.js",
+  "./scene/road.js", "./scene/rig.js", "./scene/nature.js", "./scene/life.js", "./scene/birds.js",
+  "./scene/greenery.js", "./scene/car.js", "./scene/traffic.js", "./scene/town.js", "./scene/campus.js",
+  "./scene/haunted.js", "./scene/home.js", "./scene/landmarks-a.js", "./scene/landmarks-b.js", "./scene/kopitiam.js",
+];
+
+function preloadSceneModules() {
+  for (const path of SCENE_MODULES) {
+    const link = document.createElement("link");
+    link.rel = "modulepreload";
+    link.href = new URL(path, import.meta.url).href;
+    document.head.appendChild(link);
+  }
+}
+
 async function start3d(drive, theme, getPointer) {
   const canvas = document.getElementById("scene");
   if (!canvas || wantsLightweight()) {
     root.classList.add("no-3d");
     return;
   }
+  // Shows the loader; CSS hides it once the canvas is .ready (or the page falls back to .no-3d).
+  root.classList.add("loading-3d");
+  preloadSceneModules();
   try {
     const [{ startScene }, { buildDriveWorld }] = await Promise.all([import("./scene/index.js"), import("./scene/drive.js")]);
     startScene(canvas, stops, () => ({
@@ -69,6 +91,7 @@ async function start3d(drive, theme, getPointer) {
   } catch (err) {
     // No WebGL, or the module failed to load: the flat sky stays and the page still works.
     console.warn("3D scene unavailable, showing the flat background", err);
+    root.classList.remove("loading-3d");
     root.classList.add("no-3d");
   }
 }

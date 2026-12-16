@@ -88,7 +88,16 @@ export function startScene(canvas, stops, getState, buildWorld) {
     renderer.render(world.scene, camera);
     canvas.classList.add("ready");
   };
-  raf = requestAnimationFrame(frame);
+  let stopped = false;
+  // Compile every shader up front (in parallel where the GPU driver allows) so the first frame
+  // does not stall the page. If that fails, the first render compiles them as before.
+  world.tick(0, view.night);
+  world.pose(view.t, { x: 0, y: 0 }, camera.aspect, camera);
+  renderer.compileAsync(world.scene, camera)
+    .catch((err) => console.warn("Shader precompile failed; compiling on first frame", err))
+    .finally(() => {
+      if (!stopped) raf = requestAnimationFrame(frame);
+    });
 
   const onLost = (e) => {
     e.preventDefault();
@@ -98,6 +107,7 @@ export function startScene(canvas, stops, getState, buildWorld) {
   canvas.addEventListener("webglcontextlost", onLost);
 
   return () => {
+    stopped = true;
     cancelAnimationFrame(raf);
     window.removeEventListener("resize", resize);
     canvas.removeEventListener("webglcontextlost", onLost);
